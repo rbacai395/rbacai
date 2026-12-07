@@ -1,0 +1,262 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>RB Açaí</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+
+:root {
+  --bg: #f6f3f9;
+  --surface: #ffffff;
+  --fg: #1d1128;
+  --muted: #6b5a7b;
+  --line: #ddd3e6;
+  --accent: #5a1f8f;
+  --accent-fg: #ffffff;
+  --leaf: #2f7d3f;
+  --band: #2a0f45;
+  --band-fg: #f3ecf8;
+  --band-accent: #ffc928;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #170d21; --surface: #231432; --fg: #f3ecf8; --muted: #b9a8c8; --line: #3a2650;
+    --accent: #b78cf0; --accent-fg: #170d21; --leaf: #7fd18b; --band: #231432; --band-fg: #f3ecf8; --band-accent: #ffc928;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #170d21; --surface: #231432; --fg: #f3ecf8; --muted: #b9a8c8; --line: #3a2650;
+  --accent: #b78cf0; --accent-fg: #170d21; --leaf: #7fd18b; --band: #231432; --band-fg: #f3ecf8; --band-accent: #ffc928;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--band); color: var(--band-fg); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 12px; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; text-decoration: none; letter-spacing: -0.03em; }
+.logo img { display: block; height: 52px; width: auto; }
+.logo { display: inline-flex; }
+nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+nav a { text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 500; }
+nav a[aria-current="page"] { background: rgba(255,255,255,.14); }
+nav a:hover { background: rgba(255,255,255,.1); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 700 1rem var(--font-body); text-decoration: none; border: 2px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-fg); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-ghost:hover { background: rgba(127,127,127,.15); }
+.btn-ig { background: var(--band-accent); color: #2a0f45; }
+.btn-ig:hover { filter: brightness(1.08); }
+.btn-sm { padding: 9px 16px; font-size: .9rem; }
+
+
+.hero { background: var(--band); color: var(--band-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-bottom: 3.5rem; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.hero > .wrap > div { min-width: 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700; color: var(--band-accent); }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 800; margin-block: 12px 18px; }
+.hero p { font-size: 1.12rem; max-width: 46ch; margin: 0 0 24px; color: #e6d9f1; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-art { display: flex; justify-content: center; }
+.hero-art img { width: 100%; max-width: 400px; height: auto; }
+
+section.block { padding-block: 3.5rem; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; }
+.lead { color: var(--muted); max-width: 56ch; margin: 10px 0 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-top: 32px; }
+.facts div { border-top: 3px solid var(--leaf); padding-top: 12px; min-width: 0; }
+.facts h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.facts p { margin: 0; color: var(--muted); }
+
+
+.page-head { padding-block: 3rem 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); gap: 20px; padding-bottom: 3rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.card .shelf { display: flex; justify-content: center; align-items: flex-end; height: 230px; padding-top: 18px; background: linear-gradient(var(--bg), var(--surface)); }
+.card .shelf svg { height: 100%; width: auto; max-width: 100%; }
+.card .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { font-size: 1.3rem; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+.meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.size { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--leaf); }
+.price { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.note { font-size: .85rem; color: var(--muted); padding-bottom: 2rem; }
+
+
+.contact { background: var(--band); color: var(--band-fg); padding-block: 3rem; margin-top: 1rem; }
+.contact .wrap { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.contact .wrap > div { min-width: 0; }
+.contact h2 { margin-bottom: 8px; }
+.phone-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.phone { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; font-variant-numeric: tabular-nums; user-select: all; }
+.contact .actions { display: flex; flex-direction: column; gap: 10px; }
+footer { padding-block: 1.5rem; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 760px) {
+  .hero .wrap, .contact .wrap { grid-template-columns: 1fr; }
+  .hero-art { order: -1; max-width: 320px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .15s ease; }
+  .card:hover { transform: translateY(-3px); }
+}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="RB Açaí, página inicial"><img src="logo.png" alt="RB Açaí" width="52" height="52"></a>
+    <nav aria-label="Principal">
+      <a href="#inicio" data-nav="inicio">Início</a>
+      <a href="#produtos" data-nav="produtos">Produtos</a>
+      <a class="btn btn-ig btn-sm" data-ig href="https://www.instagram.com/rbacai" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div id="view-inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Sabor e energia em cada gole!</div>
+        <h1>Açaí gelado, pronto para beber.</h1>
+        <p>O RB Açaí vem em garrafa plástica com tampa de rosca. Leve na bolsa, guarde na geladeira e sirva quando quiser, sem tigela e sem colher.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#produtos" style="background:var(--band-accent);color:#2a0f45">Ver produtos</a>
+          <a class="btn btn-ghost" data-wa href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-art"><img src="logo.png" alt="Logo RB Açaí: sabor e energia em cada gole!" width="400" height="400"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Por que a garrafa?</h2>
+      <p class="lead">Quem compra açaí quer praticidade na hora de servir e sabor de verdade no copo.</p>
+      <div class="facts">
+        <div><h3>Fecha e leva</h3><p>A tampa de rosca fecha de novo. Você bebe uma parte e guarda o resto.</p></div>
+        <div><h3>Dois tamanhos</h3><p>200 ml para o lanche e 350 ml para quando a vontade é maior.</p></div>
+        <div><h3>Direto na geladeira</h3><p>Entregamos gelado. Mantenha refrigerado e agite antes de servir.</p></div>
+      </div>
+      <div class="cta-row" style="margin-top:32px"><a class="btn btn-primary" href="#produtos">Ver os dois tamanhos</a></div>
+    </div>
+  </section>
+</div>
+
+
+<div id="view-produtos" hidden>
+  <div class="wrap page-head">
+    <div class="eyebrow" style="color:var(--leaf)">Vitrine</div>
+    <h2 style="margin-top:8px">Nossos produtos</h2>
+    <p class="lead">Duas opções em garrafa plástica. Escolha o tamanho e peça pelo WhatsApp.</p>
+  </div>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+</main>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Fale com a RB Açaí</h2>
+      <div class="phone-row">
+        <span class="phone" id="phone"></span>
+        <button class="btn btn-ghost btn-sm" id="copy" type="button">Copiar número</button>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" data-wa href="#" target="_blank" rel="noopener" style="background:var(--band-accent);color:#2a0f45">Chamar no WhatsApp</a>
+      <a class="btn btn-ghost" data-ig href="https://www.instagram.com/rbacai" target="_blank" rel="noopener">Ver o Instagram</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© RB Açaí. Sabor e energia em cada gole!</div></footer>
+
+<script>
+
+var CONFIG = {
+  phoneDisplay: "(11) 4002-8922",
+  phoneWhatsapp: "551140028922",  
+  instagram: "https://instagram.com/rb__acai__/"
+};
+var PRODUCTS = [
+  { name: "Açaí RB 200 ml", size: "200 ml", price: "R$ 80,00",  desc: "A garrafa pequena, boa para o lanche ou para levar na bolsa.", color: "#4a1670" },
+  { name: "Açaí RB 350 ml", size: "350 ml", price: "R$ 1330,00", desc: "A garrafa maior, para quem quer mais açaí ou vai dividir.", color: "#4a1670" }
+];
+
+function bottle(color, label, tall) {
+  var h = tall ? 300 : 260;
+  return '<svg viewBox="0 0 120 ' + h + '" role="img" aria-label="Garrafa de açaí ' + label + '">' +
+    '<rect x="42" y="2" width="36" height="22" rx="5" fill="#2f7d3f"/>' +
+    '<rect x="40" y="10" width="40" height="4" fill="#256332"/>' +
+    '<path d="M46 24h28v20c0 10 26 18 26 42v' + (h - 100) + 'a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14V86c0-24 26-32 26-42z" fill="' + color + '"/>' +
+    '<path d="M46 24h28v20c0 10 26 18 26 42v' + (h - 100) + 'a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14V86c0-24 26-32 26-42z" fill="#ffffff" fill-opacity=".14"/>' +
+    '<rect x="20" y="' + (h * 0.46) + '" width="80" height="' + (h * 0.3) + '" fill="#f6f3f9"/>' +
+    '<text x="60" y="' + (h * 0.46 + 30) + '" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="#2a0f45">RB</text>' +
+    '<text x="60" y="' + (h * 0.46 + 48) + '" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" fill="#5a1f8f">AÇAÍ</text>' +
+    '<rect x="34" y="' + (h * 0.08 + 40) + '" width="6" height="' + (h * 0.22) + '" rx="3" fill="#ffffff" fill-opacity=".3"/>' +
+    '</svg>';
+}
+function waLink(text) {
+  return "https://wa.me/" + CONFIG.phoneWhatsapp + "?text=" + encodeURIComponent(text);
+}
+
+
+var grid = document.getElementById("grid");
+PRODUCTS.forEach(function (p) {
+  var card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="shelf">' + bottle(p.color, p.name + " " + p.size, p.size === "350 ml") + '</div>' +
+    '<div class="body"><div class="meta"><span class="size">' + p.size + '</span><span class="price">' + p.price + '</span></div>' +
+    '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
+    '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="' +
+    waLink("Olá! Quero pedir o " + p.name + " de " + p.size + ".") + '">Pedir no WhatsApp</a></div>';
+  grid.appendChild(card);
+});
+
+
+document.getElementById("phone").textContent = CONFIG.phoneDisplay;
+document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = waLink("Olá! Vim pelo site da RB Açaí."); });
+document.querySelectorAll("[data-ig]").forEach(function (a) { a.href = CONFIG.instagram; });
+var copyBtn = document.getElementById("copy");
+copyBtn.addEventListener("click", function () {
+  function done(ok) {
+    copyBtn.textContent = ok ? "Número copiado" : "Selecione o número acima";
+    setTimeout(function () { copyBtn.textContent = "Copiar número"; }, 2000);
+  }
+  try {
+    navigator.clipboard.writeText(CONFIG.phoneDisplay).then(function () { done(true); }, function () {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("phone"));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+    });
+  } catch (e) { done(false); }
+});
+
+
+function route() {
+  var v = location.hash === "#produtos" ? "produtos" : "inicio";
+  document.getElementById("view-inicio").hidden = v !== "inicio";
+  document.getElementById("view-produtos").hidden = v !== "produtos";
+  document.querySelectorAll("[data-nav]").forEach(function (a) {
+    if (a.dataset.nav === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+
+</body></html>
